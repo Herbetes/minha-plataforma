@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { resumirRevisao } from "@/lib/vh-copiloto";
 import { formatarCentavos } from "@/lib/vh";
 
 export type Fechamento = {
@@ -53,12 +54,16 @@ export default function FechamentoClient({
   fechamento,
   arquivosIniciais,
   propostasIniciais,
+  totalParaRevisao,
+  consultaEm,
   contas,
   contratos,
 }: {
   fechamento: Fechamento;
   arquivosIniciais: Arquivo[];
   propostasIniciais: PropostaVH[];
+  totalParaRevisao: number | null;
+  consultaEm: string;
   contas: { id: string; apelido: string; tipo: string }[];
   contratos: { id: string; locatario: string; valor_centavos: number }[];
 }) {
@@ -76,6 +81,7 @@ export default function FechamentoClient({
   const entrada = arquivosIniciais.filter((a) => a.direcao === "entrada");
   const saida = arquivosIniciais.filter((a) => a.direcao === "saida");
   const pendentes = propostasIniciais.filter((p) => p.status === "proposta");
+  const grupos = resumirRevisao(pendentes, totalParaRevisao);
   const liquida =
     Number(fechamento.receita_bruta_centavos) -
     Number(fechamento.condominio_centavos) -
@@ -171,6 +177,35 @@ export default function FechamentoClient({
           {fechado ? "fechado" : fechamento.status === "conferencia" ? "em conferência" : "aberto"}
         </span>
       </div>
+
+      {!fechado && (
+        <details className="mt-4 rounded-lg border border-marca-100 bg-white p-4">
+          <summary className="cursor-pointer font-semibold text-marca-900">
+            Copiloto · O que impede fechar este mês?
+          </summary>
+          <div className="mt-3 space-y-2 text-sm text-marca-700">
+            {grupos === null ? (
+              <p>Leitura incompleta. Atualize a página para conferir as pendências.</p>
+            ) : grupos.length === 0 ? (
+              <p>Nenhuma proposta de conciliação aguarda decisão.</p>
+            ) : (
+              <>
+                <p>Propostas que aguardam decisão para fechar o mês: {totalParaRevisao}.</p>
+                <ul className="space-y-1">
+                  {grupos.map((grupo) => (
+                    <li key={grupo.motivo}>
+                      <a className="underline" href={`#revisao-${grupo.primeira}`}>
+                        {grupo.motivo} ({grupo.quantidade})
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            <p className="text-xs">Consulta em {consultaEm} (Recife).</p>
+          </div>
+        </details>
+      )}
 
       {erro && (
         <p role="alert" className="mt-4 rounded-md bg-realce-500/10 px-3 py-2 text-sm text-realce-600">
@@ -340,7 +375,7 @@ export default function FechamentoClient({
               const f = faixa(p.confianca);
               const t = p.transactions;
               return (
-                <li key={p.id} className="rounded-lg border border-marca-100 bg-white p-4">
+                <li id={`revisao-${p.id}`} key={p.id} className="rounded-lg border border-marca-100 bg-white p-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <p className="text-sm font-semibold text-marca-900">
                       {t ? formatarCentavos(Number(t.valor_centavos)) : "—"}

@@ -27,14 +27,17 @@ export async function PATCH(request: Request, { params }: Contexto) {
   const { status } = parsed.data;
 
   if (status === "fechado") {
-    const { count } = await supabase
+    const { count, error: erroLeitura } = await supabase
       .from("reconciliations")
       .select("id", { count: "exact", head: true })
       .eq("user_id", user.id)
       .eq("closing_id", id)
       .eq("status", "proposta");
 
-    if (count && count > 0) {
+    if (erroLeitura || count === null) {
+      return erro("Não foi possível conferir as pendências do mês.", 503);
+    }
+    if (count > 0) {
       return erro(
         `Ainda há ${count} proposta(s) sem decisão. Revise todas antes de fechar o mês.`,
         422,

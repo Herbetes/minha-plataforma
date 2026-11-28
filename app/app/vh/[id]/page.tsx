@@ -41,9 +41,11 @@ export default async function FechamentoPage({
       .select(
         "id, categoria, competencia, confianca, justificativa, status, contract_id, " +
           "transactions ( data, historico, valor_centavos )",
+        { count: "exact" },
       )
       .eq("user_id", user.id)
       .eq("closing_id", id)
+      .eq("status", "proposta")
       .order("confianca", { ascending: false }),
     supabase.from("accounts").select("id, apelido, tipo").eq("user_id", user.id).order("apelido"),
     supabase
@@ -60,6 +62,8 @@ export default async function FechamentoPage({
       <FechamentoClient
         fechamento={fechamento as Fechamento}
         arquivosIniciais={(arquivos.data ?? []) as Arquivo[]}
+        totalParaRevisao={propostas.error ? null : propostas.count}
+        consultaEm={new Date().toLocaleString("pt-BR", { timeZone: "America/Recife" })}
         propostasIniciais={(propostas.data ?? []) as unknown as PropostaVH[]}
         contas={(contas.data ?? []) as { id: string; apelido: string; tipo: string }[]}
         contratos={(contratos.data ?? []) as { id: string; locatario: string; valor_centavos: number }[]}
