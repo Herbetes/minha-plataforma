@@ -16,7 +16,7 @@
     "Antigravity": "execução ponta a ponta, deploy, diagnóstico; aplica a consolidação nos Docs",
     "ChatGPT": "benchmark de mercado, crítica de UX e de roadmap",
     "Gemini": "Google Workspace (Sheets da VH), conformidade",
-    "Manus": "[Proposto] tarefas longas, pesquisa profunda e verificação independente; sem código nem consolidação"
+    "Manus": "tarefas longas, pesquisa profunda e verificação independente; sem código nem consolidação"
   },
   "consolidacao": "Claude + Antigravity",
   "prefixo_branch": {
