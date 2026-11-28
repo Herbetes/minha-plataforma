@@ -219,7 +219,7 @@ export default function EditarContrato({
 
         <label className="block sm:col-span-2">
           <span className={ROTULO}>Padrões de extrato (como o PAGADOR aparece no banco)</span>
-          <input value={form.padroes} onChange={(e) => campo("padroes", e.target.value)} className={CAMPO} placeholder="HY SUITES, URBAN HOME" />
+          <input value={form.padroes} onChange={(e) => campo("padroes", e.target.value)} className={CAMPO} placeholder="HOTEL SUITES, LAR URBANO" />
         </label>
 
         <label className="block sm:col-span-2">

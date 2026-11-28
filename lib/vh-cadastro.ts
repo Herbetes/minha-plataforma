@@ -206,7 +206,7 @@ export function documentoLimpo(v: unknown): string | null {
  * Acha o CPF ou CNPJ dentro de um texto corrido.
  *
  * A planilha real não tem coluna de documento: ele mora nas observações,
- * escrito como "CNPJ: 27.252.040/0001-87 | Arrendamento 48 meses...". Sem
+ * escrito como "CNPJ: 11.444.777/0001-61 | Arrendamento 48 meses...". Sem
  * isto o cadastro entra sem documento, e o casamento por documento — que é o
  * mais confiável de todos — deixa de existir.
  *
@@ -226,9 +226,9 @@ export function documentoNoTexto(texto: string): string | null {
 /**
  * Quebra a coluna de padrões de pagador numa lista.
  *
- * "HY SUITES, HY SUÍTES, URBAN HOME" vira três padrões. São os nomes como o
- * locatário aparece no extrato — quem assina "HY Suítes e Locação de Veículos
- * Ltda" paga como "HY SUITES", e comparar só com o nome do contrato erra
+ * "HOTEL SUITES, HOTEL SUÍTES, LAR URBANO" vira três padrões. São os nomes como o
+ * locatário aparece no extrato — quem assina "Hotel Exemplo e Locação de Veículos
+ * Ltda" paga como "HOTEL SUITES", e comparar só com o nome do contrato erra
  * justamente nesses casos.
  */
 export function separarPadroes(v: unknown): string[] {

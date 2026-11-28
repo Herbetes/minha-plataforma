@@ -247,9 +247,9 @@ describe("lerCadastroImoveis", () => {
   it("lê os padrões de pagador, que é o que faz o extrato casar", () => {
     const r = lerCadastroImoveis([
       ["IMÓVEL", "LOCATÁRIO", "ALUGUEL", "PADRÕES MATCHING (EXTRATO)"],
-      ["FLAT 602", "HY Suítes Ltda", 3850, "HY SUITES, HY SUÍTES, URBAN HOME"],
+      ["FLAT 602", "Hotel Exemplo Ltda", 3850, "HOTEL SUITES, HOTEL SUÍTES, LAR URBANO"],
     ]);
-    expect(r.contratos[0].padroes).toEqual(["HY SUITES", "HY SUÍTES", "URBAN HOME"]);
+    expect(r.contratos[0].padroes).toEqual(["HOTEL SUITES", "HOTEL SUÍTES", "LAR URBANO"]);
   });
 
   it("sem coluna de padrões, usa o nome do locatário como ponto de partida", () => {
@@ -263,17 +263,17 @@ describe("lerCadastroImoveis", () => {
   it("acha o CNPJ dentro das observações, onde a planilha real o guarda", () => {
     const r = lerCadastroImoveis([
       ["IMÓVEL", "LOCATÁRIO", "ALUGUEL", "OBSERVAÇÕES"],
-      ["FLAT 602", "HY Suítes", 3850, "CNPJ: 27.252.040/0001-87 | Arrendamento 48 meses."],
+      ["FLAT 602", "Hotel Exemplo", 3850, "CNPJ: 11.444.777/0001-61 | Arrendamento 48 meses."],
     ]);
-    expect(r.contratos[0].documento).toBe("27252040000187");
+    expect(r.contratos[0].documento).toBe("11444777000161");
   });
 
   it("acha o CPF dentro das observações", () => {
     const r = lerCadastroImoveis([
       ["IMÓVEL", "LOCATÁRIO", "ALUGUEL", "OBSERVAÇÕES"],
-      ["APTO 701", "Maria Cristina", 6570, "CPF: 992.253.441-04 | 24 meses."],
+      ["APTO 701", "Locatária Exemplo", 6570, "CPF: 123.456.789-09 | 24 meses."],
     ]);
-    expect(r.contratos[0].documento).toBe("99225344104");
+    expect(r.contratos[0].documento).toBe("12345678909");
   });
 
   it("descarta contrato marcado como encerrado", () => {
