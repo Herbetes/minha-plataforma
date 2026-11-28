@@ -11,5 +11,9 @@ next-env.d.ts
 .DS_Store
 coverage/
 
-# Extratos e planilhas reais para npm run test:reais. Dado de locatário: nunca versionar.
+# Proteção anti-PII (MP-04): pastas de documentos e extratos reais nunca entram no Git
 documentos-reais/
+extratos-reais/
+fixtures-reais/
+*.ret
+*.rem
