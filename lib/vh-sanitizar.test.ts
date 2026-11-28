@@ -48,7 +48,7 @@ describe("sanitizarExtrato (MP-04)", () => {
       "03/08 16:02 12345678000199 EMPRESA EXEM",
       "05/08/2026 2.900,00 (+)14397 51132137894702",
       "Pix - Recebido",
-      "05/08 11:32 00007597761996 ISABELA SIZ",
+      "05/08 11:32 00012345678909 PAGADOR EXE",
     ].join("\n");
 
     // Antes de sanitizar, detectarPiiResidual precisa acusar CNPJ e CPF sem pontuação
@@ -57,14 +57,14 @@ describe("sanitizarExtrato (MP-04)", () => {
     );
 
     const res = sanitizarExtrato(extratoBB, {
-      nomesSensiveis: ["EMPRESA EXEM", "ISABELA SIZ"],
+      nomesSensiveis: ["EMPRESA EXEM", "PAGADOR EXE"],
     });
 
     expect(res.piiResidual).toEqual([]);
     expect(res.texto).not.toContain("12345678000199");
-    expect(res.texto).not.toContain("00007597761996");
+    expect(res.texto).not.toContain("00012345678909");
     expect(res.texto).not.toContain("EMPRESA EXEM");
-    expect(res.texto).not.toContain("ISABELA SIZ");
+    expect(res.texto).not.toContain("PAGADOR EXE");
 
     // Preserva os números sequenciais de documento do banco e os valores
     expect(res.texto).toContain("41602423362072");

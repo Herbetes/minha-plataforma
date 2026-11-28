@@ -36,7 +36,7 @@ const REGEX_AG_CONTA =
 
 /**
  * Linha de detalhe de Pix/TED no extrato do Banco do Brasil:
- * ex.: "03/08 16:02 12345678000199 EMPRESA EXEM" ou "05/08 11:32 00007597761996 NOME"
+ * ex.: "03/08 16:02 12345678000199 EMPRESA EXEM" ou "05/08 11:32 00012345678909 NOME"
  */
 const REGEX_DETALHE_BB = /^(\s*\d{2}\/\d{2}\s+\d{2}:\d{2}\s+)(\d{11}|\d{14})\b/gm;
 const REGEX_DIGITOS_14 = /\b(\d{14})\b/g;

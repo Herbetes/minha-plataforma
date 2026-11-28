@@ -101,7 +101,7 @@ const DATA_NULA = "00/00/0000";
  * CPF ou CNPJ do pagador, como aparece na linha de detalhe do Pix.
  *
  * O BB escreve zero à esquerda até completar 14 dígitos, então um CPF chega
- * como "00007597761996". Guardamos os dígitos como vieram: quem compara já
+ * como "00012345678909". Guardamos os dígitos como vieram: quem compara já
  * desliza uma janela de 6 dígitos, justamente porque cada banco mascara uma
  * parte diferente do documento.
  */
