@@ -6,6 +6,8 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  // Tudo, menos assets estáticos e imagens.
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)"],
+  // Tudo, menos assets estáticos, imagens e rotas públicas de diagnóstico (/api/health, /api/versao).
+  matcher: [
+    "/((?!_next/static|_next/image|favicon.ico|api/health|api/versao|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+  ],
 };

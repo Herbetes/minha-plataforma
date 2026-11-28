@@ -10,3 +10,10 @@ next-env.d.ts
 .vercel
 .DS_Store
 coverage/
+
+# Proteção anti-PII (MP-04): pastas de documentos e extratos reais nunca entram no Git
+documentos-reais/
+extratos-reais/
+fixtures-reais/
+*.ret
+*.rem

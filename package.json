@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "diagnostico": "node scripts/diagnostico.mjs",
+    "sanitizar-extrato": "node scripts/sanitizar-extrato.mjs",
     "verificar": "npm run typecheck && npm test && npm run build",
     "schema": "bash scripts/gerar-schema.sh"
   },

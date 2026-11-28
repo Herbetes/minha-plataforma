@@ -49,13 +49,13 @@ Informações Adicionais
 const EXTRATO_PF = `
 Extrato de Conta Corrente
 Cliente FULANO DE TAL
-Agência: 3237-9 Conta: 219685-9Período: 01 a 31/08/2026
+Agência: 9999-9 Conta: 99999-9Período: 01 a 31/08/2026
 Lançamentos
 Dia Documento ValorLote Histórico
 31/07/2026 1.849,81 (+)Saldo Anterior
 05/08/2026 2.900,00 (+)14397 51132137894702
 Pix - Recebido
-05/08 11:32 00007597761996 ISABELA SIZ
+05/08 11:32 00012345678909 PAGADOR EXE
 06/08/2026 132,00 (-)13105 80601
 Pix - Enviado
 06/08 14:57 ADMILTON CAMPELO VILELA F
@@ -164,7 +164,7 @@ describe("lerExtratoPDF — variante PF (data e valor na mesma linha)", () => {
   });
 
   it("acha o CPF do pagador mesmo com os zeros à esquerda que o BB põe", () => {
-    expect(r.lancamentos[0].documento).toBe("00007597761996");
+    expect(r.lancamentos[0].documento).toBe("00012345678909");
   });
 
   it("não conta o 'Saldo do dia' que vem sem data", () => {
