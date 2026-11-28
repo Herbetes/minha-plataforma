@@ -1,7 +1,9 @@
 # Trabalho em conselho de IAs
 
 Este projeto é desenvolvido por mais de uma IA (Claude, Antigravity, ChatGPT,
-Gemini). O código fica só aqui; a coordenação fica no Google Drive.
+Gemini e Manus). O código fica só aqui; a coordenação fica no Google Drive.
+Cada IA trabalha numa branch com o próprio prefixo (`claude/`, `chatgpt/`,
+`antigravity/`, `gemini/`, `manus/`).
 
 **Pasta do conselho:** [minha-plataforma - Multi-IA](https://drive.google.com/drive/folders/1_W0skVhdG6tBoxPlxO0VGOKVrd7esuL7)
 
