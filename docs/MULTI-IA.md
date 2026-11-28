@@ -12,6 +12,18 @@ Gemini). O código fica só aqui; a coordenação fica no Google Drive.
 | [02 Diário](https://docs.google.com/document/d/1fDQXbeXHH2pkxDQ740BbwHBM5mPSTX8jCwORxKhPxkc/edit) | Registro de cada sessão, mais novo no topo |
 | [03 Conselho](https://docs.google.com/document/d/1YPlD9sJRFkiteqObW-owozxqNoroY-mgDyKWSfknPOQ/edit) | Rodadas de crítica e propostas |
 
+Os mesmos endereços, em formato que uma IA ou um script lê sem interpretar
+texto, estão em [`multi-ia.json`](multi-ia.json). Quem mudar um ID no Drive
+atualiza os dois arquivos no mesmo PR.
+
+## Documentos reais
+
+`npm run test:reais` roda os leitores da VH contra extratos e planilhas de
+verdade, guardados em `documentos-reais/extratos/` e
+`documentos-reais/planilhas/`. Essa pasta está no `.gitignore` e não vai
+para o Drive. Rode sempre que o banco ou a planilha mudar de formato. A saída
+mostra só contagens, então pode ser colada no 02 sem expor ninguém.
+
 ## Regras que valem para o código
 
 - Um repositório só. Cada IA trabalha em branch própria e abre PR.

@@ -1,0 +1,43 @@
+{
+  "versao": 1,
+  "projeto": "minha-plataforma",
+  "descricao": "Portal de operações do Grupo: Portal, Cofre, VH e Radar. Next.js + Supabase + Claude, na Vercel.",
+  "conselho": ["Claude", "Antigravity", "ChatGPT", "Gemini"],
+  "drive": {
+    "pasta_projeto": "1_W0skVhdG6tBoxPlxO0VGOKVrd7esuL7",
+    "pasta_agente_integrador": "1x_vCk2pHjoxrOGvJY51Wrg5sa3uGreP7",
+    "docs": {
+      "00_protocolo": "1BLd_Ue8lv-KrXxNHfQs5fFaYy_ASrGX9NFDTCOFAL0I",
+      "01_plano": "11YibHpSQ93OYCKoy3jVWII9LODjfkhVRArqDztwC38g",
+      "02_diario": "1fDQXbeXHH2pkxDQ740BbwHBM5mPSTX8jCwORxKhPxkc",
+      "03_conselho": "1YPlD9sJRFkiteqObW-owozxqNoroY-mgDyKWSfknPOQ"
+    },
+    "adendo_novo": "próximo prefixo livre na pasta do projeto: NN_BLOCOS_<IA>_AAAA-MM-DD.md"
+  },
+  "repo": {
+    "github": "herbetes/minha-plataforma",
+    "fluxo": "branch própria + PR; nunca push direto na main",
+    "verificar": "npm run verificar",
+    "documentos_reais": "npm run test:reais (pasta documentos-reais/, fora do Git)",
+    "roadmap": "docs/ROADMAP.md",
+    "guia_conselho": "docs/MULTI-IA.md"
+  },
+  "banco": {
+    "tipo": "Supabase (Postgres), região São Paulo",
+    "schema_fonte": "supabase/schema-*.sql",
+    "schema_completo": "supabase/schema-completo.sql (gerado por npm run schema)",
+    "isolamento_atual": "RLS por usuário (auth.uid() = user_id)",
+    "regra": "migration destrutiva, RLS ou secret em produção só com PR revisado e aprovação humana [A2]"
+  },
+  "privacidade": {
+    "proibido_em_drive_repo_e_prompts": [
+      "nome de locatário",
+      "CPF/CNPJ",
+      "extrato bancário",
+      "contrato",
+      "chave de API"
+    ],
+    "permitido": "números agregados",
+    "isolado_de": ["JUNTOS/GGE"]
+  }
+}

@@ -8,6 +8,7 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:reais": "vitest run --config vitest.reais.config.mts --reporter=verbose",
     "diagnostico": "node scripts/diagnostico.mjs",
     "verificar": "npm run typecheck && npm test && npm run build",
     "schema": "bash scripts/gerar-schema.sh"

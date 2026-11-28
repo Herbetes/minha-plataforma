@@ -10,3 +10,6 @@ next-env.d.ts
 .vercel
 .DS_Store
 coverage/
+
+# Extratos e planilhas reais para npm run test:reais. Dado de locatário: nunca versionar.
+documentos-reais/
