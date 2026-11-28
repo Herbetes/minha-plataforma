@@ -8,6 +8,7 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:reais": "vitest run --config vitest.reais.config.mts --reporter=verbose",
     "diagnostico": "node scripts/diagnostico.mjs",
     "sanitizar-extrato": "node scripts/sanitizar-extrato.mjs",
     "verificar": "npm run typecheck && npm test && npm run build",

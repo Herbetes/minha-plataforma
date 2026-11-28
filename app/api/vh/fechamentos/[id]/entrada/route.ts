@@ -1,6 +1,5 @@
 import ExcelJS from "exceljs";
 import { NextResponse } from "next/server";
-import { extractText, getDocumentProxy } from "unpdf";
 import { z } from "zod";
 import { erro, exigirUsuario, lerJson } from "@/lib/api";
 import { impressaoDigital, lerCSV, lerOFX, type Lancamento } from "@/lib/vh";
@@ -12,7 +11,8 @@ import {
   lerExtratoPDF,
   valoresConferem,
 } from "@/lib/vh-arquivos";
-import { casarImovel, lerCondominios, type LinhaPlanilha } from "@/lib/vh-planilha";
+import { linhasDaAba, textoDoArquivo } from "@/lib/vh-extracao";
+import { casarImovel, lerCondominios } from "@/lib/vh-planilha";
 
 export const runtime = "nodejs";
 export const maxDuration = 120;
@@ -127,18 +127,7 @@ export async function POST(request: Request, { params }: Contexto) {
         return erro("A planilha não tem nenhuma aba legível.", 422);
       }
 
-      const linhas: LinhaPlanilha[] = [];
-      aba.eachRow({ includeEmpty: true }, (row) => {
-        const valores: LinhaPlanilha = [];
-        row.eachCell({ includeEmpty: true }, (cell) => {
-          const v = cell.value;
-          if (v === null || v === undefined) valores.push(null);
-          else if (typeof v === "object" && "result" in v) valores.push(String(v.result ?? ""));
-          else if (typeof v === "object" && "text" in v) valores.push(String(v.text ?? ""));
-          else valores.push(v as string | number);
-        });
-        linhas.push(valores);
-      });
+      const linhas = linhasDaAba(aba);
 
       const { condominios, cabecalhoEncontrado } = lerCondominios(linhas);
 
@@ -222,14 +211,7 @@ export async function POST(request: Request, { params }: Contexto) {
     }
 
     // -------------------------------------------------------------- extrato
-    let texto: string;
-    if (/\.pdf$/i.test(nome)) {
-      const pdf = await getDocumentProxy(new Uint8Array(buffer));
-      const extraido = await extractText(pdf, { mergePages: true });
-      texto = extraido.text;
-    } else {
-      texto = new TextDecoder().decode(buffer);
-    }
+    const texto = await textoDoArquivo(nome, buffer);
 
     const tipo = classificarArquivo(nome, texto);
 
