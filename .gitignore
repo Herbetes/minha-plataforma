@@ -10,3 +10,10 @@ next-env.d.ts
 .vercel
 .DS_Store
 coverage/
+
+# Proteção anti-PII (MP-04): extratos e planilhas reais nunca entram no Git
+extratos-reais/
+fixtures-reais/
+*.ofx
+*.ret
+*.rem

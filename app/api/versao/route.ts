@@ -24,6 +24,8 @@ export async function GET() {
     modulos: {
       chat: true,
       cofre: true,
+      vh: true,
+      radar: true,
     },
   });
 }
