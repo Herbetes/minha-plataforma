@@ -377,21 +377,55 @@ export function avaliarAmbiente(
 }
 
 /**
- * Monta o payload seguro da rota pública GET /api/health (zero segredos).
+ * Compara o cabeçalho Authorization com `Bearer <CRON_SECRET>` sem vazar timing.
  */
-export function montarHealthPayload(env: Record<string, string | undefined>) {
+export function autorizarDiagnosticoDetalhado(
+  authHeader: string | null | undefined,
+  cronSecret: string | undefined,
+): boolean {
+  const segredo = cronSecret?.trim();
+  if (!authHeader || !segredo || parecePlaceholder(segredo)) return false;
+  const esperado = `Bearer ${segredo}`;
+  if (authHeader.length !== esperado.length) return false;
+  let diff = 0;
+  for (let i = 0; i < esperado.length; i++) {
+    diff |= authHeader.charCodeAt(i) ^ esperado.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
+/**
+ * Monta o payload seguro da rota GET /api/health (zero segredos).
+ *
+ * Por padrão (`detalhado: false`), expõe apenas `status` e `servicos` para não
+ * revelar detalhes de configuração (tamanho de chaves ou itens faltantes) a
+ * chamadas públicas. Com `detalhado: true` (autenticado via `CRON_SECRET`),
+ * inclui `resumo` e `checagens`.
+ */
+export function montarHealthPayload(
+  env: Record<string, string | undefined>,
+  opcoes: { detalhado?: boolean } = {},
+) {
   const relatorio = avaliarAmbiente(env);
   const sha = env.VERCEL_GIT_COMMIT_SHA ?? null;
   const httpStatus = relatorio.statusGeral === "erro" ? 503 : 200;
 
+  const base = {
+    status: relatorio.statusGeral,
+    timestamp: new Date().toISOString(),
+    ambiente: env.VERCEL_ENV ?? "local",
+    commit: sha ? sha.slice(0, 7) : "local",
+    servicos: relatorio.servicos,
+  };
+
+  if (!opcoes.detalhado) {
+    return { httpStatus, body: base };
+  }
+
   return {
     httpStatus,
     body: {
-      status: relatorio.statusGeral,
-      timestamp: new Date().toISOString(),
-      ambiente: env.VERCEL_ENV ?? "local",
-      commit: sha ? sha.slice(0, 7) : "local",
-      servicos: relatorio.servicos,
+      ...base,
       resumo: relatorio.resumo,
       checagens: relatorio.checagens.map(({ id, servico, status, detalhe }) => ({
         id,

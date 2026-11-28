@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  autorizarDiagnosticoDetalhado,
   avaliarAmbiente,
   montarHealthPayload,
   TODAS_AS_TABELAS,
@@ -68,13 +69,42 @@ describe("avaliarAmbiente (MP-05)", () => {
     ).toBe("erro");
   });
 
-  it("nunca expõe o valor de nenhum segredo no payload de /api/health", () => {
-    const { body } = montarHealthPayload(ENV_COMPLETO);
-    const serializado = JSON.stringify(body);
+  it("omite checagens e tamanho de chaves na resposta pública de /api/health e inclui apenas no modo detalhado", () => {
+    const publico = montarHealthPayload(ENV_COMPLETO);
+    expect("checagens" in publico.body).toBe(false);
+    expect("resumo" in publico.body).toBe(false);
+    expect(JSON.stringify(publico.body)).not.toContain("caracteres");
+
+    const detalhado = montarHealthPayload(ENV_COMPLETO, { detalhado: true });
+    expect("checagens" in detalhado.body).toBe(true);
+    expect("resumo" in detalhado.body).toBe(true);
+
+    const serializado = JSON.stringify(detalhado.body);
     expect(serializado).not.toContain(ENV_COMPLETO.ANTHROPIC_API_KEY);
     expect(serializado).not.toContain(ENV_COMPLETO.SUPABASE_SERVICE_ROLE_KEY);
     expect(serializado).not.toContain(ENV_COMPLETO.CRON_SECRET);
     expect(serializado).not.toContain(ENV_COMPLETO.RESEND_API_KEY);
+  });
+
+  it("autoriza modo detalhado apenas com Bearer CRON_SECRET exato e não-placeholder", () => {
+    expect(
+      autorizarDiagnosticoDetalhado(
+        `Bearer ${ENV_COMPLETO.CRON_SECRET}`,
+        ENV_COMPLETO.CRON_SECRET,
+      ),
+    ).toBe(true);
+    expect(
+      autorizarDiagnosticoDetalhado("Bearer errado", ENV_COMPLETO.CRON_SECRET),
+    ).toBe(false);
+    expect(
+      autorizarDiagnosticoDetalhado(null, ENV_COMPLETO.CRON_SECRET),
+    ).toBe(false);
+    expect(
+      autorizarDiagnosticoDetalhado(
+        "Bearer troque-por-algo-longo-e-aleatorio",
+        "troque-por-algo-longo-e-aleatorio",
+      ),
+    ).toBe(false);
   });
 
   it("lista as 18 tabelas oficiais dos Projetos 0 a 3", () => {

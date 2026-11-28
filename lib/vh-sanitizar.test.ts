@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { detectarPiiResidual, sanitizarExtrato } from "@/lib/vh-sanitizar";
+import {
+  cnpjValido,
+  cpfValido,
+  detectarPiiResidual,
+  sanitizarExtrato,
+} from "@/lib/vh-sanitizar";
 
 describe("sanitizarExtrato (MP-04)", () => {
   it("mascara CPF, CNPJ, e-mail, agência/conta e nomes preservando datas e valores", () => {
@@ -33,6 +38,58 @@ describe("sanitizarExtrato (MP-04)", () => {
     expect(res.texto).toContain("2.500,00");
     expect(res.texto).toContain("4.850,50");
     expect(res.texto).toContain("SALDO FINAL;7.350,50");
+  });
+
+  it("mascara CNPJ sem pontuação e CPF com zeros à esquerda no layout real do BB sem apagar documento do banco", () => {
+    const extratoBB = [
+      "3.000,00 (+)",
+      "03/08/2026 14397 41602423362072",
+      "Pix - Recebido",
+      "03/08 16:02 12345678000199 EMPRESA EXEM",
+      "05/08/2026 2.900,00 (+)14397 51132137894702",
+      "Pix - Recebido",
+      "05/08 11:32 00007597761996 ISABELA SIZ",
+    ].join("\n");
+
+    // Antes de sanitizar, detectarPiiResidual precisa acusar CNPJ e CPF sem pontuação
+    expect(detectarPiiResidual(extratoBB)).toEqual(
+      expect.arrayContaining(["cnpj", "cpf"]),
+    );
+
+    const res = sanitizarExtrato(extratoBB, {
+      nomesSensiveis: ["EMPRESA EXEM", "ISABELA SIZ"],
+    });
+
+    expect(res.piiResidual).toEqual([]);
+    expect(res.texto).not.toContain("12345678000199");
+    expect(res.texto).not.toContain("00007597761996");
+    expect(res.texto).not.toContain("EMPRESA EXEM");
+    expect(res.texto).not.toContain("ISABELA SIZ");
+
+    // Preserva os números sequenciais de documento do banco e os valores
+    expect(res.texto).toContain("41602423362072");
+    expect(res.texto).toContain("51132137894702");
+    expect(res.texto).toContain("03/08 16:02 00000000000000 PARTICIPANTE_01");
+    expect(res.texto).toContain("05/08 11:32 00000000000000 PARTICIPANTE_02");
+    expect(res.texto).toContain("3.000,00 (+)");
+    expect(res.texto).toContain("2.900,00 (+)");
+  });
+
+  it("mascara CPF (11 dígitos) e CNPJ (14 dígitos) válidos sem pontuação fora de linha de detalhe do BB", () => {
+    const texto = "Pagador CPF 52998224725 e empresa CNPJ 11222333000181; doc banco 41602423362072";
+    expect(cpfValido("52998224725")).toBe(true);
+    expect(cnpjValido("11222333000181")).toBe(true);
+    expect(detectarPiiResidual(texto)).toEqual(
+      expect.arrayContaining(["cpf", "cnpj"]),
+    );
+
+    const res = sanitizarExtrato(texto);
+    expect(res.piiResidual).toEqual([]);
+    expect(res.texto).toContain("00000000000");
+    expect(res.texto).toContain("00000000000000");
+    expect(res.texto).toContain("41602423362072");
+    expect(res.texto).not.toContain("52998224725");
+    expect(res.texto).not.toContain("11222333000181");
   });
 
   it("mascara tags OFX sensíveis sem alterar lançamentos", () => {

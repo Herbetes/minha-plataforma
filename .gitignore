@@ -11,9 +11,9 @@ next-env.d.ts
 .DS_Store
 coverage/
 
-# Proteção anti-PII (MP-04): extratos e planilhas reais nunca entram no Git
+# Proteção anti-PII (MP-04): pastas de documentos e extratos reais nunca entram no Git
+documentos-reais/
 extratos-reais/
 fixtures-reais/
-*.ofx
 *.ret
 *.rem
