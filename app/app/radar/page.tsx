@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import PortalHeader from "../portal-header";
 import PainelRadar from "./painel";
+import PainelMercado from "./mercado";
 
 export const dynamic = "force-dynamic";
 
@@ -25,6 +26,7 @@ export default async function RadarPage() {
         </p>
 
         <PainelRadar emailPadrao={user.email ?? ""} />
+        <PainelMercado />
       </main>
     </div>
   );
